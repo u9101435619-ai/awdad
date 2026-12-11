@@ -1,4 +1,4 @@
-﻿cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required(VERSION 3.20)
 project(FortniteESP LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -12,19 +12,19 @@ endif()
 
 if (WIN32)
     add_executable(fortnite_esp WIN32
-        src/main.cpp
-        src/memory.cpp
-        src/esp.cpp
+        main.cpp
+        memory.cpp
+        esp.cpp
     )
 else()
     add_executable(fortnite_esp
-        src/main.cpp
-        src/memory.cpp
-        src/esp.cpp
+        main.cpp
+        memory.cpp
+        esp.cpp
     )
 endif()
 
-target_include_directories(fortnite_esp PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(fortnite_esp PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 if (WIN32)
     target_link_libraries(fortnite_esp PRIVATE user32 gdi32 dwmapi)
